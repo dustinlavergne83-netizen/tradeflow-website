@@ -298,7 +298,7 @@ export default function Landing() {
             <span style={{ color: "rgba(255,255,255,0.3)" }}>|</span>
             <span>📱 iOS & Android app included</span>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>|</span>
-            <span>💳 No credit card required</span>
+            <span>💳 14-day free trial · $0 today</span>
           </div>
         </div>
       </section>
@@ -854,7 +854,7 @@ export default function Landing() {
               </button>
 
               <p style={{ fontSize: 13, color: BRAND.textLight, marginTop: 14 }}>
-                No credit card required · Cancel anytime
+                14-day free trial · $0 today · Cancel anytime
               </p>
             </div>
 
@@ -942,7 +942,7 @@ export default function Landing() {
             </button>
           </div>
           <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 14, marginTop: 20 }}>
-            No credit card · No contract · Cancel anytime
+            14-day free trial · No contract · Cancel anytime
           </p>
         </div>
       </section>

@@ -130,7 +130,7 @@ export default function Landing() {
                 {label}
               </button>
             ))}
-            <button onClick={() => navigate("/signin")} style={{
+            <button onClick={() => window.location.assign(`${APP_URL}/login`)} style={{
               background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.3)",
               color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
               padding: "9px 20px", borderRadius: 8, marginLeft: 8,
@@ -169,7 +169,7 @@ export default function Landing() {
                 {label}
               </button>
             ))}
-            <button onClick={() => navigate("/signin")} style={{
+            <button onClick={() => window.location.assign(`${APP_URL}/login`)} style={{
               background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.25)",
               color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer",
               padding: "12px", borderRadius: 8, marginTop: 10,
@@ -966,7 +966,7 @@ export default function Landing() {
               ["How It Works", () => scrollTo("how-it-works")],
               ["Pricing", () => scrollTo("pricing")],
               ["Get Started", () => navigate("/get-started")],
-              ["Sign In", () => navigate("/signin")],
+              ["Sign In", () => window.location.assign(`${APP_URL}/login`)],
             ].map(([label, action]) => (
               <button key={label} onClick={action} style={{
                 background: "none", border: "none",

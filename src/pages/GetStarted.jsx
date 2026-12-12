@@ -525,7 +525,7 @@ export default function GetStarted() {
           <TFLogo size={34} />
           <span style={{ color: BRAND.orange, fontSize: 18, fontWeight: 900, fontStyle: "italic" }}>TradeFlow</span>
         </div>
-        <button onClick={() => navigate("/signin")} style={{
+        <button onClick={() => window.location.assign(`${APP_URL}/login`)} style={{
           background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.25)",
           color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer",
           padding: "8px 20px", borderRadius: 8,
@@ -734,7 +734,7 @@ export default function GetStarted() {
           <div style={{ borderTop: "1px solid #f3f4f6", marginTop: 20, paddingTop: 16, textAlign: "center" }}>
             <p style={{ fontSize: 14, color: "#6b7280" }}>
               Already have an account?{" "}
-              <button onClick={() => navigate("/signin")} style={{
+              <button onClick={() => window.location.assign(`${APP_URL}/login`)} style={{
                 background: "none", border: "none",
                 color: BRAND.blue, fontWeight: 700, cursor: "pointer", fontSize: 14,
               }}>

@@ -2,11 +2,11 @@ import LegalPage, { H2, P, Ul } from "../components/LegalPage";
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="October 2026">
+    <LegalPage title="Privacy Policy" updated="December 12, 2026">
       <P>
         TradeFlow LLC ("TradeFlow," "we," "us," or "our") provides a workforce
         management platform (time clock, scheduling, job tracking, estimating,
-        and invoicing) for trade contractor businesses, available via our web
+        invoicing, and optional accounting tools) for trade contractor businesses, available via our web
         application and our iOS/Android mobile apps. This Privacy Policy
         explains what information we collect, how we use it, and the choices
         you have.
@@ -21,17 +21,19 @@ export default function Privacy() {
       <H2>1. Information We Collect</H2>
       <P><strong>Account information</strong> — name, email address, phone number, and role, provided when your Company creates your account or invites you.</P>
       <P><strong>Time &amp; job data</strong> — clock in/out times, assigned projects, timesheets, and job notes.</P>
-      <P><strong>Location data</strong> — GPS coordinates captured when you clock in or out, and, where your Company has enabled jobsite geofencing, periodic background location while you are clocked in, used solely to detect arrival at or departure from a configured jobsite and prompt a clock-in/out reminder.</P>
+      <P><strong>Location data</strong> — with location permission, the app can record coordinates at clock-in and clock-out and periodically during a shift, including in the background when permitted. These points can show your shift route to authorized Company users and support jobsite reminders when geofencing is enabled.</P>
       <P><strong>Photos &amp; camera</strong> — if you choose to scan a receipt or attach a project photo, the image you select or capture.</P>
       <P><strong>Contacts</strong> — only if you choose to use the "fill from contacts" feature when creating a customer or invoice; we do not access your contacts otherwise.</P>
       <P><strong>Billing information</strong> — your Company's subscription and payment details are processed by our payment processor (Clover); individual employees do not provide payment information through the mobile app.</P>
+      <P><strong>Financial information</strong> — when your Company uses accounting tools, we process the account details, balances, invoices, payments, expenses, and transactions the Company enters or imports. Section 4 explains what we receive if you connect a bank.</P>
       <P><strong>Device &amp; usage data</strong> — device model, OS version, app version, crash logs, and push notification tokens.</P>
 
       <H2>2. How We Use Your Information</H2>
       <Ul>
         <li>Operate core features: time tracking, scheduling, job/project management, estimating, and invoicing</li>
-        <li>Verify jobsite arrival/departure for geofenced clock-in/out, where enabled by your Company</li>
+        <li>Show shift routes and provide jobsite arrival and departure reminders where enabled</li>
         <li>Send push notifications and reminders related to your shifts or account</li>
+        <li>Maintain accounting records, identify possible duplicate transactions, match payments to invoices, and reconcile accounts</li>
         <li>Provide customer support and respond to inquiries</li>
         <li>Maintain security, prevent fraud, and debug issues</li>
       </Ul>
@@ -46,16 +48,50 @@ export default function Privacy() {
         TradeFlow.
       </P>
 
-      <H2>4. Service Providers</H2>
       <P>
-        We use the following third parties to operate TradeFlow. Each
-        processes data only as needed to provide their service to us:
+        Only authorized Company administrators can manage bank connections
+        and review the bank feed. TradeFlow encrypts the Plaid access token
+        before storing it on the server. We use HTTPS to transmit bank data
+        and company-specific access controls to separate customer records.
+      </P>
+
+      <H2>4. Service Providers and Optional Bank Connections</H2>
+      <P>
+        Our service providers include the following companies.
       </P>
       <Ul>
+        <li><strong>Plaid</strong> — optional bank connections and transaction updates</li>
         <li><strong>Supabase</strong> — database, authentication, and file storage</li>
         <li><strong>Clover</strong> — payment processing for Company subscriptions</li>
         <li><strong>Expo / Apple / Google</strong> — push notification delivery</li>
       </Ul>
+
+      <P>
+        <strong>Connecting a bank.</strong> Where bank feeds are available,
+        an authorized administrator can choose to connect a business account
+        through Plaid Link. Only connect accounts you have authority to share.
+        You sign in through Plaid or your financial institution. TradeFlow
+        does not receive your bank login password.
+      </P>
+      <P>
+        We send Plaid an identifier for your Company and the requested history
+        period. Plaid can return information about the accounts you authorize,
+        including account names, types, identifiers, masked account numbers,
+        currencies, and available balance information. We use this information
+        to identify and connect the selected account.
+      </P>
+      <P>
+        While connected, TradeFlow periodically requests updates for the
+        selected account. We store connection identifiers, an encrypted access
+        token, synchronization status, and posted transaction details such as
+        dates, amounts, descriptions, merchants, and transaction identifiers.
+        An administrator reviews transactions before importing them into the
+        Company's books. This connection does not authorize TradeFlow to move money.
+      </P>
+      <P>
+        See <a href="https://plaid.com/legal/">Plaid’s End User Privacy Policy</a>{" "}
+        for how Plaid collects, uses, shares, and retains information.
+      </P>
 
       <H2>5. Data Retention &amp; Deletion</H2>
       <P>
@@ -64,15 +100,31 @@ export default function Privacy() {
         account at any time directly from the app (Settings → Delete Account
         on mobile, or Settings on web), or by emailing{" "}
         <a href="mailto:support@tradeflowllc.com">support@tradeflowllc.com</a>.
-        If you are the sole administrator of your Company's account,
-        deleting your account also deletes your Company's TradeFlow data.
-        If other administrators remain on the account, only your personal
-        account is removed.
+        If other administrators remain, removing your login leaves the
+        Company's shared records in place. If you are the last administrator,
+        disconnect bank feeds first and contact support to confirm Company
+        data deletion.
+      </P>
+      <P>
+        <strong>Disconnecting a bank.</strong> In Accounting → Bank Accounts,
+        select the account and choose Disconnect. If you no longer have access,
+        contact support. A successful disconnect stops future updates, revokes
+        the connection through Plaid, and removes the stored token and feed
+        review history from TradeFlow.
+      </P>
+      <P>
+        Transactions already imported remain in the Company's books while
+        needed for accounting and recordkeeping. For access, corrections,
+        or deletion, contact your Company administrator or email{" "}
+        <a href="mailto:support@tradeflowllc.com">support@tradeflowllc.com</a>.
+        We may need to retain certain records to meet legal obligations.
+        For data held by Plaid, visit the{" "}
+        <a href="https://my.plaid.com/">Plaid Portal</a>.
       </P>
 
       <H2>6. Your Choices</H2>
       <Ul>
-        <li>Location permission can be denied or revoked in your device settings; this will disable geofenced clock-in/out but not prevent manual clock-in/out</li>
+        <li>Location permission can be denied or revoked in your device settings; this limits route tracking and geofenced reminders</li>
         <li>Camera, photo, and contacts permissions are optional and only requested when you use the related feature</li>
         <li>You can request a copy or deletion of your data by contacting support</li>
       </Ul>

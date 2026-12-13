@@ -2,22 +2,26 @@ import LegalPage, { H2, P, Ul } from "../components/LegalPage";
 
 export default function DataDeletion() {
   return (
-    <LegalPage title="Account & Data Deletion" updated="October 2026">
+    <LegalPage title="Account & Data Deletion" updated="December 13, 2026">
       <P>
-        You can permanently delete your TradeFlow account and data in two
-        ways:
+        Request deletion in the mobile app or by email. If you use TradeFlow
+        on the web, follow the email instructions below.
       </P>
-
-      <H2>1. In the App (Fastest)</H2>
-      <Ul>
-        <li><strong>Mobile:</strong> Settings tab → Danger Zone → Delete Account → type DELETE to confirm.</li>
-        <li><strong>Web:</strong> Settings → Danger Zone → Delete Account.</li>
-      </Ul>
+      <H2>Before closing a company</H2>
       <P>
-        This deletes your account immediately. If other administrators
-        remain on your Company's account, only your personal account is
-        removed. If you are the sole administrator, your Company's TradeFlow
-        data is deleted as well.
+        If you are the last administrator, deleting your account also closes
+        the company. To keep the company open, arrange for another active
+        administrator before you leave.
+      </P>
+      <Ul>
+        <li>To keep a copy of your books, open Company Settings on the web, choose Download accounting ZIP and verify the files. Save attachments and payroll records separately.</li>
+        <li>In Accounting → Bank Accounts, disconnect every bank feed before closing. Disconnecting stops updates and leaves imported transactions in the books.</li>
+      </Ul>
+      <H2>1. In the mobile app</H2>
+      <P>
+        Open Settings → Danger Zone → Delete Account. Type DELETE and confirm.
+        If the app asks for help with linked records or does not confirm
+        deletion, contact support using the instructions below.
       </P>
 
       <H2>2. By Email</H2>
@@ -29,17 +33,13 @@ export default function DataDeletion() {
         respond within 7 business days and complete deletion within 30 days.
       </P>
 
-      <H2>What Gets Deleted</H2>
-      <Ul>
-        <li>Account information — name, email, login credentials</li>
-        <li>Time clock entries and location data tied to your clock-ins/outs</li>
-        <li>Project assignments and work history</li>
-        <li>Profile information</li>
-      </Ul>
+      <H2>What happens to your records</H2>
       <P>
-        Your employer/Company may retain anonymized timesheet records as
-        required for payroll and legal compliance, even after your personal
-        account is deleted.
+        Successful account deletion removes your sign-in and employee profile.
+        If the company remains open, its shared records remain with it.
+        Ask support to confirm the status of time entries, location history,
+        project assignments and files. Some records may need to be retained
+        for payroll, accounting or legal obligations.
       </P>
 
       <H2>Questions</H2>

@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from "../components/LegalPage";
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 12, 2026">
+    <LegalPage title="Privacy Policy" updated="December 13, 2026">
       <P>
         TradeFlow LLC ("TradeFlow," "we," "us," or "our") provides a workforce
         management platform (time clock, scheduling, job tracking, estimating,
@@ -97,13 +97,12 @@ export default function Privacy() {
       <P>
         We retain your information for as long as your account is active or
         as needed to provide the service. You can request deletion of your
-        account at any time directly from the app (Settings → Delete Account
-        on mobile, or Settings on web), or by emailing{" "}
+        account in the mobile app under Settings → Danger Zone → Delete Account, or by emailing{" "}
         <a href="mailto:support@tradeflowllc.com">support@tradeflowllc.com</a>.
         If other administrators remain, removing your login leaves the
         Company's shared records in place. If you are the last administrator,
-        disconnect bank feeds first and contact support to confirm Company
-        data deletion.
+        save any records you need and disconnect all bank feeds before closure.
+        Contact support to confirm Company data deletion or review linked records.
       </P>
       <P>
         <strong>Disconnecting a bank.</strong> In Accounting → Bank Accounts,

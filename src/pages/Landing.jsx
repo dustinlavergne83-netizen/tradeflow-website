@@ -11,6 +11,8 @@ const BRAND = {
   textLight: "#6b7280",
 };
 
+const CONTACT_EMAIL = "info@tradeflowllc.com";
+
 const APP_URL = import.meta.env.VITE_APP_URL || "https://app.tradeflowllc.com";
 
 // Screens and videos in /public/media are recorded from the real web app with
@@ -224,7 +226,7 @@ export default function Landing() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
   const goPlan = (key) => navigate(key ? `/get-started?plan=${key}` : "/get-started");
-  const navItems = [["timeclock", "Timeclock"], ["estimates", "Estimates"], ["invoices", "Invoices"], ["ipad", "iPad"], ["videos", "Videos"], ["pricing", "Pricing"]];
+  const navItems = [["timeclock", "Timeclock"], ["estimates", "Estimates"], ["invoices", "Invoices"], ["ipad", "iPad"], ["videos", "Videos"], ["pricing", "Pricing"], ["contact", "Contact"]];
   const v = videos[video];
 
   const orangeBtn = {
@@ -615,6 +617,26 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ═══ CONTACT ═══ */}
+      <section id="contact" style={{ padding: "80px 24px", backgroundColor: "#fff", scrollMarginTop: 64 }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+          <Eyebrow>✉️ Contact us</Eyebrow>
+          <h2 style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, margin: "0 0 14px 0" }}>Questions? Talk to a real person.</h2>
+          <p style={{ fontSize: 17, color: BRAND.textLight, lineHeight: 1.7, margin: "0 auto 30px", maxWidth: 580 }}>
+            Want a walkthrough, help getting your crew set up, or to ask whether TradeFlow fits your trade? Send us an email and we'll get back to you.
+          </p>
+          <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 14, background: BRAND.gray, border: "1px solid #e5e7eb", borderRadius: 18, padding: "28px 36px", maxWidth: "100%" }}>
+            <div style={{ fontSize: 13, fontWeight: 800, color: BRAND.textLight, textTransform: "uppercase", letterSpacing: 1 }}>Email</div>
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 900, color: BRAND.blue, textDecoration: "none", wordBreak: "break-all" }}>
+              {CONTACT_EMAIL}
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Question about TradeFlow")}`} style={{ ...orangeBtn, display: "inline-block", textDecoration: "none", borderRadius: 10, padding: "12px 26px", fontSize: 15 }}>
+              Email us →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ═══ FINAL CTA ═══ */}
       <section style={{ padding: "90px 24px", background: `linear-gradient(135deg, ${BRAND.darkBlue} 0%, ${BRAND.blue} 100%)`, textAlign: "center" }}>
         <div style={{ maxWidth: 680, margin: "0 auto" }}>
@@ -659,6 +681,8 @@ export default function Landing() {
             ))}
           </div>
           <div style={{ color: "rgba(255,255,255,0.25)", fontSize: 13 }}>
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "rgba(255,255,255,0.55)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>{CONTACT_EMAIL}</a>
+            <br /><br />
             © {new Date().getFullYear()} TradeFlow LLC · tradeflowllc.com
             <br />
             <span style={{ fontSize: 11 }}>Timeclock, estimates and invoices for trade contractors.</span>

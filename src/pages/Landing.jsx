@@ -853,6 +853,11 @@ export default function Landing() {
                   Email or text proposals your customers sign online, take deposits and progress billing, and turn
                   signed work into invoices. Add it anytime.
                 </p>
+                <p style={{ fontSize: 14, color: BRAND.textMid, margin: "10px 0 0", lineHeight: 1.5 }}>
+                  Just need estimates and invoices?{" "}
+                  <a href="/get-started?plan=estimates_invoices" onClick={e => { e.preventDefault(); navigate("/get-started?plan=estimates_invoices"); }}
+                    style={{ color: BRAND.blue, fontWeight: 800 }}>Get them on their own for $49/mo →</a>
+                </p>
               </div>
 
               <button onClick={() => navigate("/get-started")} style={{

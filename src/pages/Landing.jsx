@@ -209,6 +209,7 @@ const faqs = [
   ["Do my customers need an app or an account?", "No. They get a link by email or text, and they can read, sign and accept the proposal or view the invoice on any phone or computer."],
   ["What does the crew use?", "The free TradeFlow app for iPhone and Android. They clock in, pick the job, and see their own hours."],
   ["Does it work on an iPad?", "Yes, and it's more than the phone app. On an iPad, owners and office admins get the full office layout with the same sidebar and pages as the web portal, so you can build estimates, send invoices and run payroll from it."],
+  ["Can I bring my existing customers, estimates and invoices?", `Yes. Send us an export from QuickBooks, your current app or a spreadsheet at ${CONTACT_EMAIL}, and we'll import your customers, open estimates and invoices into your account.`],
   ["What happens after the free trial?", "Nothing is charged today. Your card is billed the plan's flat monthly price when the 14-day trial ends, and you can cancel anytime before then."],
 ];
 
@@ -536,6 +537,28 @@ export default function Landing() {
               </div>
             ))}
           </div>
+
+          {/* Bring your data: TradeFlow imports it for the customer (no self-serve importer for these yet). */}
+          <div id="import" className="import-card" style={{ marginTop: 64, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 20, padding: "34px 34px", boxShadow: "0 2px 16px rgba(0,0,0,0.05)", display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 36, alignItems: "center", scrollMarginTop: 80 }}>
+            <div>
+              <Eyebrow>📦 Switching is easy</Eyebrow>
+              <h3 style={{ fontSize: "clamp(22px, 3vw, 30px)", fontWeight: 900, margin: "0 0 12px 0", lineHeight: 1.2 }}>Bring your customers, estimates and invoices with you.</h3>
+              <p style={{ fontSize: 16, color: BRAND.textLight, lineHeight: 1.7, margin: 0 }}>
+                Coming from QuickBooks, another app or a spreadsheet? Send us an export of your customer list, open estimates and invoices, and we'll import them into your TradeFlow account, so you don't start from scratch.
+              </p>
+              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Importing my data into TradeFlow")}`} style={{ ...orangeBtn, display: "inline-block", textDecoration: "none", borderRadius: 10, padding: "12px 24px", fontSize: 15, marginTop: 22 }}>
+                Ask about importing →
+              </a>
+            </div>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+              {[["👥", "Customers", "Names, contacts, phone, email and addresses"], ["📝", "Estimates", "Open proposals and their line items"], ["🧾", "Invoices", "Open and paid invoices, with what's still owed"]].map(([icon, title, desc]) => (
+                <li key={title} style={{ display: "flex", gap: 14, alignItems: "center", background: BRAND.gray, borderRadius: 14, padding: "12px 16px" }}>
+                  <span style={{ fontSize: 22 }}>{icon}</span>
+                  <span style={{ fontSize: 14, color: BRAND.textMid, lineHeight: 1.5 }}><strong style={{ color: BRAND.textDark }}>{title}</strong><br />{desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -694,6 +717,7 @@ export default function Landing() {
         @media (max-width: 960px) {
           .hero-grid, .feature-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
           .price-grid { grid-template-columns: 1fr !important; max-width: 460px; margin: 0 auto; }
+          .import-card { grid-template-columns: 1fr !important; padding: 26px 22px !important; gap: 24px !important; }
         }
         @media (min-width: 961px) {
           .feature-grid.flip .feature-copy { order: 2; }

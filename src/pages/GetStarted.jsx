@@ -9,6 +9,13 @@ const BRAND = {
 };
 
 const APP_URL = import.meta.env.VITE_APP_URL || "https://app.tradeflowllc.com";
+// TradeFlow on the App Store (App Store Connect app id 6819040835). Android is an
+// APK download from the web portal's /download page until Google Play is ready.
+const APP_STORE_URL = "https://apps.apple.com/app/id6819040835";
+const ANDROID_DOWNLOAD_URL = `${APP_URL}/download`;
+const UA = typeof navigator !== "undefined" ? navigator.userAgent : "";
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/i.test(UA);
 const CLOVER_PUBLIC_KEY = import.meta.env.VITE_CLOVER_PUBLIC_KEY || "";
 
 // Plans and prices. Keep in step with web/supabase/functions/_shared/pricing.ts
@@ -282,9 +289,12 @@ export default function GetStarted() {
       // does not carry over to app.tradeflowllc.com, so they still sign in
       // once more there — same as any returning user.
       setStep(3);
-      setTimeout(() => {
-        window.location.href = `${APP_URL}/login?welcome=1`;
-      }, 4000);
+      // On a phone, stay on this screen so they can tap the app download.
+      if (!IS_IOS && !IS_ANDROID) {
+        setTimeout(() => {
+          window.location.href = `${APP_URL}/login?welcome=1`;
+        }, 8000);
+      }
 
     } catch (err) {
       console.error("Signup error:", err);
@@ -332,8 +342,29 @@ export default function GetStarted() {
             You're in! Free trial started.
           </h1>
           <p style={{ fontSize: 16, color: "#6b7280", lineHeight: 1.7, margin: "0 0 24px 0" }}>
-            Your 14-day free trial is active. Taking you to your dashboard now…
+            Your 14-day free trial is active. {IS_IOS || IS_ANDROID ? "Get the app on this phone, or open your dashboard below." : "Taking you to your dashboard in a few seconds…"}
           </p>
+
+          <div style={{ backgroundColor: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 14, padding: "18px 20px", marginBottom: 20 }}>
+            <p style={{ fontSize: 14, color: "#1e3a8a", fontWeight: 800, margin: "0 0 4px 0" }}>📱 Get the TradeFlow app</p>
+            <p style={{ fontSize: 13, color: "#1e40af", margin: "0 0 14px 0", lineHeight: 1.6 }}>
+              Sign in with the same email and password. Your crew uses the same app.
+            </p>
+            <div style={{ display: "flex", flexDirection: IS_ANDROID ? "column-reverse" : "column", gap: 10 }}>
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" style={{
+                display: "block", padding: "13px", borderRadius: 10, textDecoration: "none", fontSize: 15, fontWeight: 800,
+                background: IS_ANDROID ? "#fff" : "#111", color: IS_ANDROID ? "#111" : "#fff", border: "2px solid #111",
+              }}>
+                Download on the App Store (iPhone &amp; iPad)
+              </a>
+              <a href={ANDROID_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" style={{
+                display: "block", padding: "13px", borderRadius: 10, textDecoration: "none", fontSize: 15, fontWeight: 800,
+                background: IS_ANDROID ? BRAND.blue : "#fff", color: IS_ANDROID ? "#fff" : BRAND.blue, border: `2px solid ${BRAND.blue}`,
+              }}>
+                🤖 Download for Android
+              </a>
+            </div>
+          </div>
 
           <div style={{
             backgroundColor: "#f0fdf4", border: "2px solid #86efac",

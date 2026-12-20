@@ -69,6 +69,14 @@ function Phone({ src, alt, width = 220 }) {
   );
 }
 
+function Tablet({ src, alt }) {
+  return (
+    <div style={{ background: "#0f172a", borderRadius: 30, padding: 14, boxShadow: "0 30px 80px rgba(15,23,42,0.35)" }}>
+      <img src={src} alt={alt} loading="lazy" style={{ display: "block", width: "100%", height: "auto", borderRadius: 16 }} />
+    </div>
+  );
+}
+
 function CheckList({ items }) {
   return (
     <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12, margin: "22px 0 0" }}>
@@ -143,10 +151,25 @@ const products = [
   },
 ];
 
+// iPad screens come from the TradeFlow iOS app's office layout, run with the same sample company.
+const ipadTabs = [
+  { label: "Dashboard", img: "ipad-dash.jpg" },
+  { label: "Estimate", img: "ipad-est-edit.jpg" },
+  { label: "Invoices", img: "ipad-inv-list.jpg" },
+  { label: "Payroll", img: "ipad-payroll.jpg" },
+  { label: "Projects", img: "ipad-projects.jpg" },
+];
+
+const devices = [
+  { icon: "📱", name: "Phone", who: "For the crew", desc: "Clock in and out, pick the job, see their own hours. Supervisors also get Crew Clock." },
+  { icon: "📲", name: "iPad", who: "For the office, anywhere", desc: "The same sidebar and pages as the web portal. Build and send estimates and invoices, run payroll, check the crew.", highlight: true },
+  { icon: "💻", name: "Web", who: "For the desk", desc: "Everything, from any browser at app.tradeflowllc.com." },
+];
+
 const videos = [
-  { key: "timeclock", label: "Timeclock", length: "40 sec", src: "timeclock.mp4", poster: "timeclock-poster.jpg", desc: "Clock in from the phone, see the crew live, then timesheets and payroll export." },
-  { key: "estimates", label: "Estimates", length: "1 min 20 sec", src: "estimates.mp4", poster: "estimates-poster.jpg", desc: "Build an estimate, email the proposal, and watch the customer sign and accept it." },
-  { key: "invoices", label: "Invoices & progress billing", length: "1 min", src: "invoices.mp4", poster: "invoices-poster.jpg", desc: "Bill a draw from the project, send the invoice, and record the payment." },
+  { key: "timeclock", label: "Timeclock", length: "1 min", src: "timeclock.mp4", poster: "timeclock-poster.jpg", desc: "Clock in from the phone, see the crew live, then timesheets and payroll export." },
+  { key: "estimates", label: "Estimates", length: "1 min 30 sec", src: "estimates.mp4", poster: "estimates-poster.jpg", desc: "Build an estimate, email the proposal, and watch the customer sign and accept it." },
+  { key: "invoices", label: "Invoices & progress billing", length: "1 min 10 sec", src: "invoices.mp4", poster: "invoices-poster.jpg", desc: "Bill a draw from the project, send the invoice, and record the payment." },
 ];
 
 const plans = [
@@ -183,6 +206,7 @@ const faqs = [
   ["Is it really unlimited employees?", "Yes. One flat monthly price no matter how many people are on your crew."],
   ["Do my customers need an app or an account?", "No. They get a link by email or text, and they can read, sign and accept the proposal or view the invoice on any phone or computer."],
   ["What does the crew use?", "The free TradeFlow app for iPhone and Android. They clock in, pick the job, and see their own hours."],
+  ["Does it work on an iPad?", "Yes, and it's more than the phone app. On an iPad, owners and office admins get the full office layout with the same sidebar and pages as the web portal, so you can build estimates, send invoices and run payroll from it."],
   ["What happens after the free trial?", "Nothing is charged today. Your card is billed the plan's flat monthly price when the 14-day trial ends, and you can cancel anytime before then."],
 ];
 
@@ -192,6 +216,7 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tab, setTab] = useState({ timeclock: 0, estimates: 0, invoices: 0 });
   const [video, setVideo] = useState(0);
+  const [ipadTab, setIpadTab] = useState(0);
   const [openFaq, setOpenFaq] = useState(null);
 
   function scrollTo(id) {
@@ -199,7 +224,7 @@ export default function Landing() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
   const goPlan = (key) => navigate(key ? `/get-started?plan=${key}` : "/get-started");
-  const navItems = [["timeclock", "Timeclock"], ["estimates", "Estimates"], ["invoices", "Invoices"], ["videos", "Videos"], ["pricing", "Pricing"]];
+  const navItems = [["timeclock", "Timeclock"], ["estimates", "Estimates"], ["invoices", "Invoices"], ["ipad", "iPad"], ["videos", "Videos"], ["pricing", "Pricing"]];
   const v = videos[video];
 
   const orangeBtn = {
@@ -278,7 +303,7 @@ export default function Landing() {
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 32 }}>
-              {["⏱️ GPS timeclock", "📝 Estimates signed online", "🧾 Invoices & progress billing", "📱 iPhone & Android app"].map((item) => (
+              {["⏱️ GPS timeclock", "📝 Estimates signed online", "🧾 Invoices & progress billing", "📱 iPhone, iPad & Android"].map((item) => (
                 <span key={item} style={{ backgroundColor: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600 }}>
                   {item}
                 </span>
@@ -394,6 +419,64 @@ export default function Landing() {
         );
       })}
 
+      {/* ═══ IPAD ═══ */}
+      <section id="ipad" style={{ padding: "90px 24px", backgroundColor: "#fff", scrollMarginTop: 64 }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 40 }}>
+            <Eyebrow>📲 TradeFlow on iPad</Eyebrow>
+            <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, margin: "0 0 14px 0", lineHeight: 1.15 }}>Not a bigger phone app. Your whole office.</h2>
+            <p style={{ fontSize: 17, color: BRAND.textLight, maxWidth: 680, margin: "0 auto", lineHeight: 1.7 }}>
+              On an iPad, an owner or office admin gets the full office layout: the same sidebar, dashboard and pages as the web portal, built for the screen and your finger. Take it to the kitchen table, the truck or the customer's driveway.
+            </p>
+          </div>
+
+          <div className="feature-grid" style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: 56, alignItems: "center" }}>
+            <div className="feature-copy">
+              <CheckList items={[
+                ["Same dashboard as the web.", "Money owed, overdue invoices, estimates waiting on customers, and who is on the clock right now."],
+                ["Build estimates and invoices.", "Customer, job, lines, tax, scope and terms, then Email or Text the proposal for the customer to sign."],
+                ["Run the office.", "Projects, customers, employees, timesheets, payroll and GPS, all in the sidebar."],
+                ["One account, every device.", "Change something on the iPad and it's already there on the web and on the crew's phones."],
+              ]} />
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
+                <button onClick={() => goPlan()} style={{ ...orangeBtn, borderRadius: 10, padding: "11px 20px", fontSize: 15 }}>Try it free →</button>
+              </div>
+            </div>
+
+            <div className="feature-media">
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+                {ipadTabs.map((t, i) => (
+                  <button key={t.label} onClick={() => setIpadTab(i)} style={{
+                    padding: "8px 16px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: "pointer", border: "2px solid",
+                    borderColor: ipadTab === i ? BRAND.blue : "#e2e8f0",
+                    background: ipadTab === i ? BRAND.blue : "#fff",
+                    color: ipadTab === i ? "#fff" : BRAND.textMid,
+                  }}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <Tablet src={M(ipadTabs[ipadTab].img)} alt={`TradeFlow iPad ${ipadTabs[ipadTab].label} screen`} />
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, marginTop: 64 }}>
+            {devices.map((d) => (
+              <div key={d.name} style={{
+                borderRadius: 16, padding: "22px 22px 24px",
+                border: d.highlight ? `2px solid ${BRAND.blue}` : "1px solid #e5e7eb",
+                background: d.highlight ? "rgba(11,62,168,0.04)" : "#fff",
+              }}>
+                <div style={{ fontSize: 28, marginBottom: 8 }}>{d.icon}</div>
+                <div style={{ fontSize: 18, fontWeight: 900, color: BRAND.textDark }}>{d.name}</div>
+                <div style={{ fontSize: 12, fontWeight: 800, color: BRAND.orange, textTransform: "uppercase", letterSpacing: 1, margin: "4px 0 10px" }}>{d.who}</div>
+                <div style={{ fontSize: 14, color: BRAND.textMid, lineHeight: 1.6 }}>{d.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ═══ VIDEOS ═══ */}
       <section id="videos" style={{ padding: "90px 24px", background: `linear-gradient(180deg, ${BRAND.darkBlue} 0%, ${BRAND.blue} 100%)`, scrollMarginTop: 64 }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
@@ -401,7 +484,7 @@ export default function Landing() {
             <Eyebrow light>See it in action</Eyebrow>
             <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, margin: "0 0 12px 0", color: "#fff" }}>Short videos. Real screens.</h2>
             <p style={{ fontSize: 17, color: "rgba(255,255,255,0.75)", maxWidth: 560, margin: "0 auto", lineHeight: 1.7 }}>
-              Each one is about a minute and walks through the real app with a sample plumbing company.
+              Each one is about a minute, narrated, and walks through the real app with a sample plumbing company. Turn your sound on.
             </p>
           </div>
 

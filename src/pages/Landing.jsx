@@ -804,7 +804,7 @@ export default function Landing() {
               </div>
 
               <div style={{ fontSize: 44, marginBottom: 8 }}>⚡</div>
-              <h3 style={{ fontSize: 24, fontWeight: 900, margin: "0 0 4px 0", color: BRAND.textDark }}>TradeFlow Pro</h3>
+              <h3 style={{ fontSize: 24, fontWeight: 900, margin: "0 0 4px 0", color: BRAND.textDark }}>TradeFlow Timeclock</h3>
               <p style={{ fontSize: 15, color: BRAND.textLight, margin: "0 0 28px 0" }}>Everything you need to manage your crew</p>
 
               <div style={{ marginBottom: 8 }}>
@@ -837,6 +837,22 @@ export default function Landing() {
                     {item}
                   </div>
                 ))}
+              </div>
+
+              {/* Paid add-on (kept in step with web/supabase/functions/_shared/pricing.ts in tradeflow-public) */}
+              <div style={{
+                textAlign: "left", marginBottom: 32,
+                border: `2px dashed ${BRAND.blue}33`, borderRadius: 14,
+                padding: "18px 20px", backgroundColor: "#f8fafc",
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
+                  <span style={{ fontSize: 16, fontWeight: 900, color: BRAND.textDark }}>➕ Estimates &amp; Invoices</span>
+                  <span style={{ fontSize: 18, fontWeight: 900, color: BRAND.blue, whiteSpace: "nowrap" }}>+$39/mo</span>
+                </div>
+                <p style={{ fontSize: 14, color: BRAND.textMid, margin: 0, lineHeight: 1.5 }}>
+                  Email or text proposals your customers sign online, take deposits and progress billing, and turn
+                  signed work into invoices. Add it anytime.
+                </p>
               </div>
 
               <button onClick={() => navigate("/get-started")} style={{

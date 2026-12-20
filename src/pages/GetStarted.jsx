@@ -11,6 +11,18 @@ const BRAND = {
 const APP_URL = import.meta.env.VITE_APP_URL || "https://app.tradeflowllc.com";
 const CLOVER_PUBLIC_KEY = import.meta.env.VITE_CLOVER_PUBLIC_KEY || "";
 
+// Plans and prices. Keep in step with web/supabase/functions/_shared/pricing.ts
+// in tradeflow-public (save-card-for-trial reads the plan key).
+const PLANS = [
+  { key: "timeclock", label: "Timeclock", price: 49, desc: "GPS clock-in, timesheets, payroll export" },
+  { key: "estimates_invoices", label: "Estimates & Invoices", price: 49, desc: "Proposals customers sign online, deposits, invoices" },
+  { key: "both", label: "Both", price: 88, desc: "Everything above, $10 off" },
+];
+function initialPlan() {
+  const p = new URLSearchParams(window.location.search).get("plan");
+  return PLANS.some(x => x.key === p) ? p : "timeclock";
+}
+
 const TRADE_TYPES = [
   "Electrical", "Plumbing", "HVAC", "Roofing", "Framing / Carpentry",
   "Painting", "Flooring", "Concrete / Masonry", "Landscaping",
@@ -63,6 +75,8 @@ export default function GetStarted() {
     tradeType: "",
   });
   const [slugEdited, setSlugEdited] = useState(false);
+  const [plan, setPlan] = useState(initialPlan);
+  const planInfo = PLANS.find(x => x.key === plan) ?? PLANS[0];
 
   // ── Clover payment state ──────────────────────────────────────────────────
   const [sdkReady, setSdkReady] = useState(false);
@@ -233,6 +247,7 @@ export default function GetStarted() {
             password: form.password,
             phone: form.phone.trim() || null,
             tradeType: form.tradeType,
+            plan,
             cardBrand,
             cardLast4,
           },
@@ -340,7 +355,7 @@ export default function GetStarted() {
               💳 Billing info
             </p>
             <p style={{ fontSize: 13, color: "#b45309", margin: 0, lineHeight: 1.6 }}>
-              No charge today. Your card will be billed <strong>$49/mo flat</strong> — any number of employees — when your 14-day trial ends.
+              No charge today. Your card will be billed <strong>${planInfo.price}/mo flat</strong> ({planInfo.label}) — any number of employees — when your 14-day trial ends.
             </p>
           </div>
 
@@ -423,7 +438,7 @@ export default function GetStarted() {
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
                   <span style={{ color: "#374151", fontWeight: 600 }}>📅 After trial ends</span>
-                  <span style={{ color: "#374151", fontWeight: 700 }}>$49/mo</span>
+                  <span style={{ color: "#374151", fontWeight: 700 }}>{planInfo.label} · ${planInfo.price}/mo</span>
                 </div>
                 <div style={{ fontSize: 12, color: "#6b7280", paddingTop: 4, borderTop: "1px solid #d1fae5" }}>
                   Unlimited employees included · Cancel anytime
@@ -553,11 +568,36 @@ export default function GetStarted() {
               Create Your TradeFlow Account
             </h1>
             <p style={{ fontSize: 15, color: "#6b7280", margin: 0 }}>
-              Get your crew on the clock in minutes. 14-day free trial.
+              Up and running in minutes. 14-day free trial.
             </p>
           </div>
 
           <form onSubmit={handleContinueToPayment} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+
+            {/* Plan */}
+            <div>
+              <label style={labelStyle}>Plan *</label>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {PLANS.map(p => {
+                  const on = plan === p.key;
+                  return (
+                    <label key={p.key} style={{
+                      display: "flex", alignItems: "center", gap: 12, cursor: "pointer",
+                      padding: "10px 14px", borderRadius: 10,
+                      border: `2px solid ${on ? BRAND.blue : "#e5e7eb"}`,
+                      backgroundColor: on ? "#eff6ff" : "#fff",
+                    }}>
+                      <input type="radio" name="plan" value={p.key} checked={on} onChange={() => setPlan(p.key)} />
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontSize: 14, fontWeight: 800, color: "#111" }}>{p.label}</div>
+                        <div style={{ fontSize: 12, color: "#6b7280" }}>{p.desc}</div>
+                      </div>
+                      <div style={{ fontSize: 15, fontWeight: 900, color: BRAND.blue, whiteSpace: "nowrap" }}>${p.price}/mo</div>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Company Name */}
             <div>

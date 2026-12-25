@@ -2,9 +2,11 @@ import LegalPage, { H2, P, Ul } from "../components/LegalPage";
 
 export default function DataDeletion() {
   return (
-    <LegalPage title="Account & Data Deletion" updated="December 13, 2026">
+    <LegalPage title="Account & Data Deletion" updated="December 25, 2026">
       <P>
-        Request deletion in the mobile app or by email. If you use TradeFlow
+        This page is for TradeFlow - Contractor Hub, the TradeFlow app from
+        TradeFlow Technologies, LLC. Request deletion in the mobile app or by
+        email. If you use TradeFlow
         on the web, follow the email instructions below.
       </P>
       <H2>Before closing a company</H2>
@@ -33,13 +35,20 @@ export default function DataDeletion() {
         respond within 7 business days and complete deletion within 30 days.
       </P>
 
-      <H2>What happens to your records</H2>
+      <H2>What is deleted</H2>
+      <Ul>
+        <li>Your sign-in, including your email address and password</li>
+        <li>Your employee profile: name, contact details and role</li>
+        <li>Your phone's notification registration and any email account you connected</li>
+      </Ul>
+
+      <H2>What is kept, and for how long</H2>
+      <Ul>
+        <li><strong>Company records</strong> (time entries, jobs, photos, estimates, invoices and accounting) belong to your employer's company account. They stay for as long as that account is open, because the company needs them for payroll, accounting and legal obligations.</li>
+        <li><strong>Location history</strong> from your shifts is reviewed by our support team, so the app may ask you to email us to finish. We delete it with your account within 30 days of your request, unless your employer is legally required to keep it.</li>
+      </Ul>
       <P>
-        Successful account deletion removes your sign-in and employee profile.
-        If the company remains open, its shared records remain with it.
-        Ask support to confirm the status of time entries, location history,
-        project assignments and files. Some records may need to be retained
-        for payroll, accounting or legal obligations.
+        Ask support if you want to know what is held about you.
       </P>
 
       <H2>Questions</H2>

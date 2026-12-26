@@ -9,10 +9,9 @@ const BRAND = {
 };
 
 const APP_URL = import.meta.env.VITE_APP_URL || "https://app.tradeflowllc.com";
-// TradeFlow on the App Store (App Store Connect app id 6819040835). Android is an
-// APK download from the web portal's /download page until Google Play is ready.
+// TradeFlow on the App Store (App Store Connect app id 6819040835) and on Google Play.
 const APP_STORE_URL = "https://apps.apple.com/app/id6819040835";
-const ANDROID_DOWNLOAD_URL = `${APP_URL}/download`;
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.tradeflowllc.tradeflow";
 const UA = typeof navigator !== "undefined" ? navigator.userAgent : "";
 const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1);
 const IS_ANDROID = /Android/i.test(UA);
@@ -357,11 +356,11 @@ export default function GetStarted() {
               }}>
                 Download on the App Store (iPhone &amp; iPad)
               </a>
-              <a href={ANDROID_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" style={{
+              <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" style={{
                 display: "block", padding: "13px", borderRadius: 10, textDecoration: "none", fontSize: 15, fontWeight: 800,
                 background: IS_ANDROID ? BRAND.blue : "#fff", color: IS_ANDROID ? "#fff" : BRAND.blue, border: `2px solid ${BRAND.blue}`,
               }}>
-                🤖 Download for Android
+                Get it on Google Play (Android)
               </a>
             </div>
           </div>

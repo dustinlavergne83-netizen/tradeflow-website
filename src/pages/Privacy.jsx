@@ -2,7 +2,7 @@ import LegalPage, { H2, P, Ul } from "../components/LegalPage";
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 13, 2026">
+    <LegalPage title="Privacy Policy" updated="December 26, 2026">
       <P>
         TradeFlow LLC ("TradeFlow," "we," "us," or "our") provides a workforce
         management platform (time clock, scheduling, job tracking, estimating,
@@ -23,7 +23,7 @@ export default function Privacy() {
       <P><strong>Time &amp; job data</strong> — clock in/out times, assigned projects, timesheets, and job notes.</P>
       <P><strong>Location data</strong> — with location permission, the app can record coordinates at clock-in and clock-out and periodically during a shift, including in the background when permitted. These points can show your shift route to authorized Company users and support jobsite reminders when geofencing is enabled.</P>
       <P><strong>Photos &amp; camera</strong> — if you choose to scan a receipt or attach a project photo, the image you select or capture.</P>
-      <P><strong>Contacts</strong> — only if you choose to use the "fill from contacts" feature when creating a customer or invoice; we do not access your contacts otherwise.</P>
+      <P><strong>Contacts</strong> — only if you allow it. The app can fill in a customer or invoice from a contact, and show your phone's contacts in Calls &amp; Texts. Those stay on your phone unless you choose to send them to TradeFlow on the web. We then store the names, companies, phone numbers, and email addresses so you can pick who to email, call, or text. Only your own sign-in can see that list in TradeFlow, and you can delete it at any time. If you connect Outlook and allow it, we read your Outlook contacts from Microsoft when you use them and do not store them.</P>
       <P><strong>Billing information</strong> — your Company's subscription and payment details are processed by our payment processor (Clover); individual employees do not provide payment information through the mobile app.</P>
       <P><strong>Financial information</strong> — when your Company uses accounting tools, we process the account details, balances, invoices, payments, expenses, and transactions the Company enters or imports. Section 4 explains what we receive if you connect a bank.</P>
       <P><strong>Device &amp; usage data</strong> — device model, OS version, app version, crash logs, and push notification tokens.</P>
